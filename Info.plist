@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>app.colendar.mac</string>
+<key>CFBundleName</key><string>Colendar</string>
+<key>CFBundleExecutable</key><string>Colendar</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSCalendarsFullAccessUsageDescription</key><string>显示系统所有日历，并将新任务保存到默认日历。</string>
+<key>NSRemindersFullAccessUsageDescription</key><string>查看、新增和完成系统提醒事项。</string>
+</dict></plist>
