@@ -2,13 +2,28 @@
 
 Colendar 是 macOS 菜单栏里的日历与提醒事项工具。通过 EventKit 使用系统已接入的日历和提醒列表，无需单独登录日历服务商。
 
-## 界面预览
+## 农历与黄历
+
+月视图在公历日期下显示农历。每月初一显示月名，遇到传统节日、节气或数九节点时显示相应名称。绿色「休」表示放假，红色「班」表示补班。
+
+单击日程列表中日期右侧的 **黄历**，可查看当天的干支年、农历月日和宜忌。下图选中的是 2027 年 1 月 15 日，月历显示「腊八节」，弹窗显示「丙午年腊月初八」。
+
+<p align="center">
+  <a href="docs/screenshots/almanac.png"><img src="docs/screenshots/almanac.png" width="615" alt="Colendar 农历月视图、放假和补班标记，以及右侧的黄历宜忌弹窗"></a>
+</p>
+
+放假和补班标记依据国务院办公厅公布的 [2026 年安排](https://www.beijing.gov.cn/zhengce/zhengcefagui/202511/t20251104_4258873.html)和 [2027 年安排](https://gaj.wuhan.gov.cn/jmzx/gwyxx/202611/t20261106_2875651.html)。当前内置这两年的调休和节气数据，其他年份仍可查看农历日期和黄历宜忌。
+
+<details>
+<summary>更多界面预览 · 日程列表、新增事件和搜索</summary>
 
 | 月视图与日程 | 新增日历事件 | 搜索日程与提醒 |
 | :---: | :---: | :---: |
 | [![月视图和当天的会议、地点与提醒](docs/screenshots/agenda.png)](docs/screenshots/agenda.png) | [![设置产品设计评审的起止时间](docs/screenshots/compose.png)](docs/screenshots/compose.png) | [![按关键词搜索设计相关事项](docs/screenshots/search.png)](docs/screenshots/search.png) |
 
 截图使用示例日程，点击可查看大图。
+
+</details>
 
 ## 快捷键
 
@@ -21,19 +36,19 @@ Colendar 是 macOS 菜单栏里的日历与提醒事项工具。通过 EventKit 
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/maoxinyu/Colendar/releases/latest) 下载通用 DMG，将 Colendar 拖入 Applications。支持 macOS 14 及以上的 Apple 芯片和 Intel Mac。当前版本使用 ad hoc 签名，未经 Apple 公证，可能被系统阻止。下载同一版本的校验文件，可在下载目录执行 `shasum -a 256 -c Colendar-0.1.1-universal.dmg.sha256`。
+从 [GitHub Releases](https://github.com/maoxinyu/Colendar/releases/latest) 下载通用 DMG，将 Colendar 拖入 Applications。支持 macOS 14 及以上的 Apple 芯片和 Intel Mac。当前版本使用 ad hoc 签名，未经 Apple 公证，可能被系统阻止。下载同一版本的校验文件，可在下载目录执行 `shasum -a 256 -c Colendar-0.1.2-universal.dmg.sha256`。
 
 ## 使用
 
 - 点击菜单栏图标或按 ⌥E 打开。快捷键优先使用当前前台窗口所在屏幕。再次按 ⌥E、按 Esc 或点击其他窗口可隐藏。
 - 点击年月回到今天。滚动日程列表时，月视图高亮跟随日期。
 - 点击提醒左侧方框完成任务，按 ⌘Z 撤销。点击事项查看详情或删除。
-- 顶部工具栏提供新增日程、新增提醒与搜索。右键工具栏可切换天气城市或关闭天气。
+- 顶部工具栏提供新增日程、新增提醒与搜索。点击日期右侧的「黄历」查看当天宜忌。
 - 应用内置 [MiSans](https://hyperos.mi.com/font/download) 的 Light、Regular、Medium、Semibold 和 Bold 五种字重，仅供应用内使用，无需安装到系统。
 
 ## 数据和 Codex
 
-首次使用需授予日历和提醒事项权限。天气来自 [Open-Meteo](https://open-meteo.com/)，默认使用北京的预设坐标。天气请求不包含日程内容。
+首次使用需授予日历和提醒事项权限。黄历使用 [6tail/lunar-javascript 1.7.9](https://github.com/6tail/lunar-javascript/tree/64d4369ce208e72676b51f1ca9aa6232b3938026)（MIT 许可）的每日宜忌算法，在本机离线计算，仅供民俗参考。
 
 启动时如果检测到支持的 Codex CLI，应用会尝试注册本地 MCP 服务 `colendar`，并在尚未安装时写入 `~/.agents/skills/colendar/SKILL.md`。已有同名配置不会被覆盖。重新连接 Codex 后可使用以下工具。
 

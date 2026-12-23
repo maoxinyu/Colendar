@@ -28,34 +28,46 @@ enum MiniDate {
 }
 struct MiniCalendar: View {
     @Binding var day: Date
-    let marks: [Date:[Entry]]
     let goToToday: () -> Void
-    private func indicators(_ date:Date) -> [Entry] {
-        let items = marks[date] ?? []
-        let reminder = items.first(where: { $0.reminder })
-        var events = Array(items.filter { !$0.reminder }.prefix(reminder == nil ? 4 : 3))
-        if let reminder { events.append(reminder) }
-        return events
-    }
+    private let rowHeight: CGFloat = 35
+    private let rowSpacing: CGFloat = 3
+    private var gridHeight: CGFloat { 6 * (rowHeight + rowSpacing) }
+
     private func cell(_ date:Date,selected:Bool,col:CGFloat) -> some View {
-        Button { day = date } label:{
-            ZStack {
+        let cal = MiniDate.calendar
+        let current = cal.isDate(date,equalTo:day,toGranularity:.month)
+        let lunar = LunarDay(date, calendar:cal)
+        let tint = lunar.style == .festival ? Color.red :
+            lunar.style == .seasonal ? Color(red:0,green:0.57,blue:0.71) : Color(white:0.38)
+        return Button { day = date } label: {
+            VStack(spacing:0) {
+                Text(String(cal.component(.day,from:date)))
+                    .font(.miSans(selected ? 14 : 12))
+                    .foregroundStyle(selected ? .white : Color(white:0.10))
+                    .frame(height:17)
+                Text(lunar.text).font(.miSans(9))
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                    .foregroundStyle(selected ? .white : tint)
+                    .frame(width:col-3,height:12)
+            }
+            .frame(width:col-2,height:rowHeight-2)
+            .background {
                 if selected {
                     RoundedRectangle(cornerRadius:6,style:.continuous)
                         .fill(Color(red:0,green:0.58,blue:1))
-                        .frame(width:min(33,col-2),height:26)
                 }
-                VStack(spacing:0) {
-                    Text(String(MiniDate.calendar.component(.day,from:date))).font(.miSans(selected ? 14 : 12, .regular))
-                    HStack(spacing:1.4) {
-                        ForEach(indicators(date)) { entry in
-                            if entry.reminder { Image(systemName:"checkmark").font(.system(size:5,weight:.bold)).foregroundStyle(selected ? .white : .gray) }
-                            else { Circle().fill(selected ? .white : Color(nsColor:entry.color)).frame(width:4,height:4) }
-                        }
-                    }.frame(height:4)
-                }.offset(y:selected ? 0 : 1.5)
-            }.frame(width:col,height:26).offset(x:1).contentShape(Rectangle())
-        }.buttonStyle(.plain).foregroundStyle(selected ? Color.white : MiniDate.calendar.isDate(date,equalTo:day,toGranularity:.month) ? Color(white:0.10) : Color(white:0.59))
+            }
+            .overlay(alignment:.topTrailing) {
+                if let badge = lunar.badge {
+                    Text(badge).font(.miSans(8,.medium)).foregroundStyle(.white)
+                        .frame(width:11,height:11)
+                        .background(badge == "休" ? Color(red:0,green:0.61,blue:0.23) : Color.red,in:Circle())
+                        .offset(x:1)
+                }
+            }
+            .opacity(current ? 1 : 0.48)
+            .frame(width:col,height:rowHeight).contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
     var body: some View {
         VStack(spacing:0) {
@@ -82,7 +94,7 @@ struct MiniCalendar: View {
                 let weekWidth: CGFloat = 25
                 let col = (geo.size.width-weekWidth-6)/7
                 let first = MiniDate.firstCell(day)
-                VStack(spacing:0) {
+                VStack(spacing:rowSpacing) {
                     HStack(spacing:0) {
                         Text("CW").frame(width:weekWidth)
                         ForEach(0..<7) { index in
@@ -91,6 +103,10 @@ struct MiniCalendar: View {
                                 .frame(width:col)
                         }
                     }.font(.miSans(10, .semibold)).foregroundStyle(Color(white:0.59)).frame(height:25)
+                        .overlay(alignment:.bottomLeading) {
+                            Rectangle().fill(Color.gray.opacity(0.28))
+                                .frame(width:geo.size.width,height:0.5)
+                        }
                     ForEach(0..<6) { week in
                         let monday = MiniDate.plus(.day,week*7,first)
                         let selectedWeek = MiniDate.calendar.isDate(monday,equalTo:day,toGranularity:.weekOfYear)
@@ -102,12 +118,12 @@ struct MiniCalendar: View {
                                 let selected = MiniDate.calendar.isDate(date,inSameDayAs:day)
                                 cell(date,selected:selected,col:col)
                             }
-                        }.frame(height:26).background {
-                            if selectedWeek { RoundedRectangle(cornerRadius:5).fill(Color.black.opacity(0.05)).frame(width:geo.size.width,height:22).offset(x:3) }
+                        }.frame(height:rowHeight).background {
+                            if selectedWeek { RoundedRectangle(cornerRadius:5).fill(Color.black.opacity(0.05)).frame(width:geo.size.width,height:rowHeight-4).offset(x:3) }
                         }
                     }
-                }.overlay(alignment:.leading) { Rectangle().fill(Color.gray.opacity(0.25)).frame(width:1,height:153).offset(x:weekWidth,y:11).allowsHitTesting(false) }
-            }.padding(.horizontal,10).frame(height:181)
+                }.overlay(alignment:.leading) { Rectangle().fill(Color.gray.opacity(0.25)).frame(width:1,height:gridHeight-3).offset(x:weekWidth,y:11).allowsHitTesting(false) }
+            }.padding(.horizontal,10).frame(height:25+gridHeight)
         }.foregroundStyle(Color(white:0.10)).padding(.bottom,9)
     }
 }

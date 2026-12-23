@@ -18,6 +18,7 @@ for arch in arm64 x86_64; do
 done
 cp Info.plist "$app/Contents/"
 cp Integration/colendar/SKILL.md "$app/Contents/Resources/colendar/"
+cp -R ThirdParty/lunar-javascript "$app/Contents/Resources/"
 bash script/bundle_fonts.sh "$app"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --deep "$app"

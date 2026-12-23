@@ -15,7 +15,6 @@ struct AgendaView: View {
     @Stored private var resetScroll = false
     @Stored private var agendaBounds = CGRect.zero
     @Stored private var entries: [Entry] = []
-    @Stored private var marks: [Date:[Entry]] = [:]
     @Stored private var revision = 0
     @Stored private var selected: String?
     @Stored private var searching = false
@@ -23,8 +22,6 @@ struct AgendaView: View {
     @Stored private var message = ""
     @Stored private var composingReminder = false
 
-    @AppStorage("weatherCity") private var city = "北京"
-    @Stored private var forecast: [String:Forecast] = [:]
     @Stored private var now = Date()
 
     private var days: [Date] { (0..<7).map { MiniDate.plus(.day,$0,day) } }
@@ -50,13 +47,6 @@ struct AgendaView: View {
             agendaList
             if !message.isEmpty { Text(message).font(.miSans(10)).padding(5).foregroundStyle(.white).background(ink) }
         }.font(.miSans()).preferredColorScheme(.light)
-        .task(id:city) {
-            forecast = [:]
-            while !Task.isCancelled && !city.isEmpty {
-                if let values = try? await Forecast.load(city:city), !Task.isCancelled { forecast = values }
-                try? await Task.sleep(for:.seconds(forecast.isEmpty ? 300 : 3600))
-            }
-        }
         .onReceive(Timer.publish(every:60,on:.main,in:.common).autoconnect()) { tick in
             if !MiniDate.calendar.isDate(tick,inSameDayAs:now) {
                 if day == MiniDate.start(now) { day = MiniDate.start(tick) }
@@ -84,21 +74,11 @@ struct AgendaView: View {
             }
         }
         .task(id:"\(day.timeIntervalSince1970)/\(revision)") {
-            let first = MiniDate.firstCell(day)
-            let end = MiniDate.plus(.day, 42, MiniDate.firstCell(MiniDate.plus(.day, 6, day)))
+            let first = MiniDate.start(day)
+            let end = MiniDate.plus(.day, 7, first)
             let rows = await data.agenda(from:first,to:end,includeOverdue:true)
             guard !Task.isCancelled else { return }
             entries = rows
-            var index: [Date:[Entry]] = [:]
-            for entry in rows {
-                guard let start = entry.date, !entry.reminder || start >= first else { continue }
-                var cursor = max(first,MiniDate.start(start))
-                repeat {
-                    if cursor < end { index[cursor,default:[]].append(entry) }
-                    cursor = MiniDate.plus(.day,1,cursor)
-                } while cursor < end && cursor < (entry.end ?? start)
-            }
-            marks = index
         }
         .onChange(of:day) { _,_ in selected = nil; readingDay = nil }
         .onReceive(NotificationCenter.default.publisher(for: AgendaWindow.undoCompletion)) { _ in
@@ -145,17 +125,12 @@ struct AgendaView: View {
         .contextMenu {
             Button("Today", action: goToToday)
             Button("New event or reminder") { compose(reminder: false) }
-            Picker("天气城市",selection:$city) {
-                ForEach(Forecast.cities.keys.sorted(),id:\.self) { Text($0) }
-                Text("关闭天气").tag("")
-            }
-            Link("Weather by Open-Meteo",destination:URL(string:"https://open-meteo.com/")!)
             Link("界面字体 · MiSans", destination: URL(string: "https://hyperos.mi.com/font/download")!)
             Divider()
             Button("Quit Colendar") { NSApp.terminate(nil) }
         }
         MiniCalendar(day: Binding(get: { readingDay ?? day }, set: navigate),
-                     marks: marks, goToToday: goToToday).background(paper)
+                     goToToday: goToToday).background(paper)
     }
 
     @ViewBuilder private var agendaList: some View {
@@ -206,16 +181,7 @@ struct AgendaView: View {
             Text(name).font(.miSans(13, .regular))
             Text(MiniDate.text(date, "date")).font(.miSans(13, .light))
             Spacer(minLength: 2)
-            if let weather = forecast[MiniDate.text(date, "date")] {
-                Text("\(weather.high)°/\(weather.low)°").foregroundStyle(secondaryInk)
-                let night = today && !(6..<18).contains(MiniDate.calendar.component(.hour,from:now))
-                Image(systemName: weather.symbol(night: night))
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(weather.code < 2 ? .orange : .white, .yellow, .cyan)
-                    .font(.system(size: 13))
-                    .frame(width: 19)
-                    .help(city + " · Open-Meteo")
-            }
+            AlmanacButton(date: date)
         }
         .font(.miSans(13, .regular))
         .foregroundStyle(today ? Color(red:0,green:0.6,blue:1) : secondaryInk)

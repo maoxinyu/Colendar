@@ -1,8 +1,11 @@
-Colendar 0.1.1 · macOS 14 及以上，支持 Apple 芯片和 Intel Mac。
+Colendar 0.1.2 · macOS 14 及以上，支持 Apple 芯片和 Intel Mac。
 
-- 内置五种 MiSans 字重，无需在 Mac 上单独安装字体。字体仅在 Colendar 内加载。
-- README 新增快捷键表。按 **Option + E** 显示或隐藏弹窗，按 **Esc** 收起，按 **Command + Z** 撤销提醒完成操作。
-- 在顶部工具栏右键菜单中可查看 [MiSans 字体来源及许可](https://hyperos.mi.com/font/download)。
+- **农历月视图**　日期下方的日程圆点和提醒勾选标记改为农历日期、节日和节气。增加周间距和星期栏分割线。
+- **放假与补班**　绿色「休」和红色「班」标注中国大陆 2026、2027 年的放假调休安排。
+- **离线黄历**　点击日期右侧的「黄历」，查看干支年、农历月日及当日宜忌。数据来自 [6tail/lunar-javascript](https://github.com/6tail/lunar-javascript)，仅供民俗参考。
+- **移除天气**　取消气温、天气图标、城市设置和后台天气请求。
+
+[查看新版界面和快捷键](https://github.com/maoxinyu/Colendar/blob/v0.1.2/README.md)
 
 下载 DMG 后将 Colendar 拖入 Applications，再从应用程序目录打开。首次使用需授权日历和提醒事项。请先退出其他副本，避免快捷键冲突。
 
