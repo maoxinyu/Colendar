@@ -2,6 +2,14 @@
 
 Colendar 是 macOS 菜单栏里的日历与提醒事项工具。通过 EventKit 使用系统已接入的日历和提醒列表，无需单独登录日历服务商。
 
+## 界面预览
+
+| 月视图与日程 | 新增日历事件 | 搜索日程与提醒 |
+| :---: | :---: | :---: |
+| [![月视图和当天的会议、地点与提醒](docs/screenshots/agenda.png)](docs/screenshots/agenda.png) | [![设置产品设计评审的起止时间](docs/screenshots/compose.png)](docs/screenshots/compose.png) | [![按关键词搜索设计相关事项](docs/screenshots/search.png)](docs/screenshots/search.png) |
+
+截图使用示例日程，点击可查看大图。
+
 ## 快捷键
 
 | 快捷键 | 功能 |
