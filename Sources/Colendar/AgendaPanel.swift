@@ -150,6 +150,7 @@ struct AgendaView: View {
                 Text("关闭天气").tag("")
             }
             Link("Weather by Open-Meteo",destination:URL(string:"https://open-meteo.com/")!)
+            Link("界面字体 · MiSans", destination: URL(string: "https://hyperos.mi.com/font/download")!)
             Divider()
             Button("Quit Colendar") { NSApp.terminate(nil) }
         }

@@ -1,8 +1,8 @@
-Colendar 是一个 macOS 菜单栏日历，支持 Apple 芯片和 Intel Mac，要求 macOS 14 或以上。
+Colendar 0.1.1 · macOS 14 及以上，支持 Apple 芯片和 Intel Mac。
 
-- 在月视图和日程列表中查看系统日历与提醒事项，支持搜索、新增、删除和勾选完成。
-- 按 ⌥E 在当前焦点屏幕显示或隐藏弹窗，按 Esc 收起。
-- 检测到本机 Codex CLI 后，尝试自动注册 Colendar MCP，支持读取日程、读取未完成提醒、创建日历事件和写入提醒。
+- 内置五种 MiSans 字重，无需在 Mac 上单独安装字体。字体仅在 Colendar 内加载。
+- README 新增快捷键表。按 **Option + E** 显示或隐藏弹窗，按 **Esc** 收起，按 **Command + Z** 撤销提醒完成操作。
+- 在顶部工具栏右键菜单中可查看 [MiSans 字体来源及许可](https://hyperos.mi.com/font/download)。
 
 下载 DMG 后将 Colendar 拖入 Applications，再从应用程序目录打开。首次使用需授权日历和提醒事项。请先退出其他副本，避免快捷键冲突。
 

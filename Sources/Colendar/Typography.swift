@@ -8,7 +8,6 @@ extension Font {
         case medium = "Medium"
         case semibold = "Semibold"
         case bold = "Bold"
-        case heavy = "Heavy"
     }
 
     static func miSans(_ size: CGFloat = 13, _ face: MiSansFace = .regular) -> Font {

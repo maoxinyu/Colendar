@@ -2,9 +2,18 @@
 
 Colendar 是 macOS 菜单栏里的日历与提醒事项工具。通过 EventKit 使用系统已接入的日历和提醒列表，无需单独登录日历服务商。
 
+## 快捷键
+
+| 快捷键 | 功能 |
+| --- | --- |
+| **⌥ E（Option + E）** | 全局显示或隐藏 Colendar。多屏时优先在当前焦点窗口所在的屏幕打开 |
+| **Esc** | 收起主弹窗。搜索或新增窗口打开时，先关闭该窗口 |
+| **⌘ Z（Command + Z）** | 在日程列表中撤销刚才勾选完成的提醒 |
+| **Return（回车）** | 在新增窗口中提交已填写标题的日程或提醒 |
+
 ## 安装
 
-从 [GitHub Releases](https://github.com/maoxinyu/Colendar/releases/latest) 下载通用 DMG，将 Colendar 拖入 Applications。支持 macOS 14 及以上的 Apple 芯片和 Intel Mac。当前版本使用 ad hoc 签名，未经 Apple 公证，可能被系统阻止。下载同一版本的校验文件，可在下载目录执行 `shasum -a 256 -c Colendar-0.1.0-universal.dmg.sha256`。
+从 [GitHub Releases](https://github.com/maoxinyu/Colendar/releases/latest) 下载通用 DMG，将 Colendar 拖入 Applications。支持 macOS 14 及以上的 Apple 芯片和 Intel Mac。当前版本使用 ad hoc 签名，未经 Apple 公证，可能被系统阻止。下载同一版本的校验文件，可在下载目录执行 `shasum -a 256 -c Colendar-0.1.1-universal.dmg.sha256`。
 
 ## 使用
 
@@ -12,7 +21,7 @@ Colendar 是 macOS 菜单栏里的日历与提醒事项工具。通过 EventKit 
 - 点击年月回到今天。滚动日程列表时，月视图高亮跟随日期。
 - 点击提醒左侧方框完成任务，按 ⌘Z 撤销。点击事项查看详情或删除。
 - 顶部工具栏提供新增日程、新增提醒与搜索。右键工具栏可切换天气城市或关闭天气。
-- 字体优先使用本机 MiSans，安装包不附带字体。
+- 应用内置 [MiSans](https://hyperos.mi.com/font/download) 的 Light、Regular、Medium、Semibold 和 Bold 五种字重，仅供应用内使用，无需安装到系统。
 
 ## 数据和 Codex
 
@@ -31,7 +40,9 @@ Colendar 是 macOS 菜单栏里的日历与提醒事项工具。通过 EventKit 
 
 ## 从源码构建
 
-需要支持 Swift 和 macOS 15 SDK 或更高版本的 Xcode 或命令行工具。在仓库根目录运行以下命令。
+需要支持 Swift 和 macOS 15 SDK 或更高版本的 Xcode 或命令行工具。构建前请阅读[小米 MiSans 字体许可协议](https://hyperos.mi.com/font/download)。打包脚本优先使用 MISANS_DIR 或本机字体目录中校验匹配的原版 TTF。缺少文件时会下载小米官方字体包并校验各字重的 SHA-256。字体文件不单独收录在仓库中。
+
+在仓库根目录运行以下命令。
 
 ```sh
 ./script/build_and_run.sh --verify
